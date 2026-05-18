@@ -6,12 +6,15 @@ import './App.css';
 
 function App() {
   const [products, setProducts] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState("");
 
   const getApiData = async() => {
 
     try {
-      const apiResponce = await axios.get("https://dummyjson.com/products")
-      console.log(apiResponce);
+      const apiResponce = await axios.get(`https://dummyjson.com/products${selectedCategory ? `/category/${selectedCategory}` : ""
+      }`
+    );
+      console.log(apiResponce.data);
       setProducts(apiResponce.data.products)
     } catch (error) {
       console.log("Err", error);
@@ -20,12 +23,15 @@ function App() {
 
   useEffect(() => {
     getApiData()
-  }, [])
-
+  }, [selectedCategory])
 
   return (
     <div className="products-container">
-      <Header />  
+       <Header
+        selectedCategory={selectedCategory}
+        setSelectedCategory={setSelectedCategory}
+      />
+
       {products.map((eachProduct) => {
         return(
           <Card key={eachProduct.id} product={eachProduct} />
