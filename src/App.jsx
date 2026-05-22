@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 import Card from './components/Card';
 import Header from './components/Header';
@@ -8,7 +8,7 @@ function App() {
   const [products, setProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("");
 
-  const getApiData = async() => {
+  const getApiData = useCallback(async() => {
 
     try {
       const apiResponce = await axios.get(`https://dummyjson.com/products${selectedCategory ? `/category/${selectedCategory}` : ""
@@ -19,11 +19,11 @@ function App() {
     } catch (error) {
       console.log("Err", error);
     }
-  }
+  }, [selectedCategory])
 
   useEffect(() => {
     getApiData()
-  }, [selectedCategory])
+  }, [selectedCategory, getApiData])
 
   return (
     <div className="products-container">
